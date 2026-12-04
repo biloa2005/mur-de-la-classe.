@@ -1,6 +1,17 @@
 const cities = [
-
-  { name: "Mbalmayo", region: "Centre" }, 
+  { name: "Bafoussam", region: "Ouest" },
+  { name: "Dschang", region: "Ouest" },
+  { name: "Mbouda", region: "Ouest" },
+  { name: "Bangangté", region: "Ouest" },
+  { name: "Bafang", region: "Ouest" },
+  { name: "Foumban", region: "Ouest" },
+  { name: "Douala", region: "Littoral" },
+  { name: "Edéa", region: "Littoral" },
+  { name: "Loum", region: "Littoral" },
+  { name: "Nkongsamba", region: "Littoral" },
+  { name: "Manjo", region: "Littoral" },
+  { name: "Yaoundé", region: "Centre" },
+  { name: "Mbalmayo", region: "Centre" },
   { name: "Bafia", region: "Centre" },
   { name: "Eséka", region: "Centre" },
   { name: "Obala", region: "Centre" },
@@ -12,7 +23,7 @@ const cities = [
   { name: "Batouri", region: "Est" },
   { name: "Abong-Mbang", region: "Est" },
   { name: "Yokadouma", region: "Est" },
-  { name: "Garoua", region: "Nord" },
+  { name: "Garoua", region: "sud est" },
   { name: "Guider", region: "Nord" },
   { name: "Figuil", region: "Nord" },
   { name: "Poli", region: "Nord" },
@@ -22,160 +33,50 @@ const cities = [
   { name: "Yagoua", region: "Extrême-Nord" },
   { name: "Ngaoundéré", region: "Adamaoua" },
   { name: "Meiganga", region: "Adamaoua" },
-  { name: "Tibati", region: "Adamaoua" },
+  { name: "Tibati", region: "nord" },
   { name: "Banyo", region: "Adamaoua" },
-  { name: "Ngoum Petel", region: "Adamaoua" }, //Toutou Caleb
-  { name: "Ngaouyanga", region: "Adamaoua" },//Toutou Caleb
   { name: "Bamenda", region: "Nord-Ouest" },
   { name: "Kumbo", region: "Nord-Ouest" },
   { name: "Wum", region: "Nord-Ouest" },
   { name: "Ndop", region: "Nord-Ouest" },
   { name: "Limbe", region: "Sud-Ouest" },
   { name: "Buea", region: "Sud-Ouest" },
-  { name: "Kumba", region: "Sud-Ouest" },
+  { name: "Kumba", region: "est" },
   { name: "Mamfe", region: "Sud-Ouest" },
-  { name: "Tiko", region: "Sud-Ouest" }
+  { name: "tika", region: "Sud-Ouest" },
+  { name: "bamenda", region: "peace maker" }
 ];
-
+// Script de personnalisation et d'interactions ajouté par Audrey
 const grid = document.getElementById("cityGrid");
 const searchInput = document.getElementById("searchInput");
 const regionFilter = document.getElementById("regionFilter");
 const resultCount = document.getElementById("resultCount");
 const emptyState = document.getElementById("emptyState");
 const resetButton = document.getElementById("resetButton");
-const weatherForm = document.getElementById("weatherForm");
-const weatherCitySelect = document.getElementById("weatherCity");
-const weatherButton = weatherForm.querySelector("button");
-const weatherStatus = document.getElementById("weatherStatus");
-const weatherResult = document.getElementById("weatherResult");
 
-const regions = [...new Set(cities.map(city => city.country))].sort((a, b) => a.localeCompare(b, "fr"));
-regions.forEach(country => {
+const regions = [...new Set(cities.map(city => city.region))].sort((a, b) => a.localeCompare(b, "fr"));
+regions.forEach(region => {
   const option = document.createElement("option");
-  option.value = country;
-  option.textContent = country;
+  option.value = region;
+  option.textContent = region;
   regionFilter.appendChild(option);
 });
 
-cities.forEach(city => {
-  const option = document.createElement("option");
-  option.value = city.name;
-  option.textContent = city.name;
-  weatherCitySelect.appendChild(option);
-});
-
 function normalize(value) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 }
-
-function getWeatherDescription(code) {
-  const descriptions = {
-    0: "Ciel dégagé",
-    1: "Principalement dégagé",
-    2: "Partiellement nuageux",
-    3: "Couvert",
-    45: "Brouillard",
-    48: "Brouillard givrant",
-    51: "Bruine légère",
-    53: "Bruine modérée",
-    55: "Bruine dense",
-    56: "Bruine verglaçante légère",
-    57: "Bruine verglaçante dense",
-    61: "Pluie légère",
-    63: "Pluie modérée",
-    65: "Forte pluie",
-    66: "Pluie verglaçante légère",
-    67: "Forte pluie verglaçante",
-    71: "Faibles chutes de neige",
-    73: "Chutes de neige modérées",
-    75: "Fortes chutes de neige",
-    77: "Grains de neige",
-    80: "Averses légères",
-    81: "Averses modérées",
-    82: "Fortes averses",
-    85: "Faibles averses de neige",
-    86: "Fortes averses de neige",
-    95: "Orage",
-    96: "Orage avec grêle légère",
-    99: "Orage avec forte grêle"
-  };
-  return descriptions[code] || "Conditions météo variables";
-}
-
-function getWeatherIcon(code, isDay) {
-  if (code === 0) return isDay ? "☀️" : "🌙";
-  if (code === 1 || code === 2) return isDay ? "🌤️" : "☁️";
-  if (code === 45 || code === 48 || code === 3) return "☁️";
-  if (code >= 51 && code <= 57) return "🌦️";
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return "🌧️";
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "🌨️";
-  if (code >= 95) return "⛈️";
-  return "🌡️";
-}
-
-function formatWeatherValue(value, unit) {
-  const numericValue = Number(value);
-  return value !== null && value !== undefined && Number.isFinite(numericValue)
-    ? `${Math.round(numericValue)} ${unit}`
-    : "Indisponible";
-}
-
-async function loadWeather(cityName) {
-  const geocodingParams = new URLSearchParams({
-    name: cityName,
-    count: "10",
-    language: "fr",
-    format: "json",
-    countryCode: "CM"
-  });
-  const geocodingResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${geocodingParams}`);
-  if (!geocodingResponse.ok) {
-    throw new Error(`Le service de recherche de villes a répondu avec le code ${geocodingResponse.status}.`);
-  }
-
-  const geocodingData = await geocodingResponse.json();
-  const cameroonLocations = (geocodingData.results || []).filter(location => location.country_code === "CM");
-  const location = cameroonLocations.find(location =>
-    ["PPLC", "PPLA", "PPLA2", "PPLA3"].includes(location.feature_code)
-  ) || cameroonLocations[0];
-
-  if (!location) {
-    throw new Error(`La ville « ${cityName} » n'a pas été trouvée au Cameroun.`);
-  }
-
-  const forecastParams = new URLSearchParams({
-    latitude: String(location.latitude),
-    longitude: String(location.longitude),
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day",
-    daily: "temperature_2m_max,temperature_2m_min",
-    forecast_days: "1",
-    timezone: "auto"
-  });
-  const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${forecastParams}`);
-  if (!forecastResponse.ok) {
-    throw new Error(`Le service météo a répondu avec le code ${forecastResponse.status}.`);
-  }
-
-  const forecastData = await forecastResponse.json();
-  const current = forecastData.current;
-  const today = forecastData.daily;
-  if (!current || !today || !today.temperature_2m_max || !today.temperature_2m_min) {
-    throw new Error("Les données météo reçues sont incomplètes.");
-  }
-
-  document.getElementById("weatherCityName").textContent = `${location.name}, ${location.admin1 || location.country}`;
-  document.getElementById("weatherIcon").textContent = getWeatherIcon(current.weather_code, current.is_day === 1);
-  document.getElementById("weatherDescription").textContent = getWeatherDescription(current.weather_code);
-  document.getElementById("weatherTemperature").textContent = formatWeatherValue(current.temperature_2m, "°C");
-  document.getElementById("weatherRange").textContent =
-    `Aujourd'hui : ${formatWeatherValue(today.temperature_2m_min[0], "°C")} à ${formatWeatherValue(today.temperature_2m_max[0], "°C")}`;
-  document.getElementById("weatherFeelsLike").textContent = formatWeatherValue(current.apparent_temperature, "°C");
-  document.getElementById("weatherHumidity").textContent = formatWeatherValue(current.relative_humidity_2m, "%");
-  document.getElementById("weatherPrecipitation").textContent = formatWeatherValue(current.precipitation, "mm");
-  document.getElementById("weatherWind").textContent = formatWeatherValue(current.wind_speed_10m, "km/h");
-  weatherResult.hidden = false;
-  weatherStatus.textContent = `Données mises à jour à ${current.time}.`;
-}
+const action = document.querySelector(".action")
+action.addEventListener("click",()=>{
+  alert("yo bro")
+})
+const topo = document.querySelector(".topo")
+topo.addEventListener("click",()=>{
+  alert("tipo")
+})
 
 function renderCities() {
   const query = normalize(searchInput.value.trim());
@@ -183,8 +84,11 @@ function renderCities() {
 
   const filtered = cities.filter(city => {
     const matchesName = normalize(city.name).includes(query);
-    const matchesRegion = selectedRegion === "Toutes" || city.country === selectedRegion;
+    const matchesRegion = selectedRegion === "Toutes" || city.region === selectedRegion;
     return matchesName && matchesRegion;
+
+    resultCount.textContent =
+  `${filtered.length} ville(s) trouvée(s) sur ${cities.length}`;
   });
 
   grid.innerHTML = "";
@@ -206,7 +110,7 @@ function renderCities() {
 
     const tag = document.createElement("span");
     tag.className = "region-tag";
-    tag.textContent = city.country;
+    tag.textContent = city.region;
 
     top.append(heading, number);
     card.append(top, tag);
@@ -225,28 +129,38 @@ resetButton.addEventListener("click", () => {
   renderCities();
 });
 
-weatherForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  const cityName = weatherCitySelect.value;
-  if (!cityName) {
-    weatherStatus.textContent = "Sélectionnez une ville pour consulter sa météo.";
-    return;
-  }
+renderCities();
 
-  weatherButton.disabled = true;
-  weatherCitySelect.disabled = true;
-  weatherResult.hidden = true;
-  weatherStatus.textContent = `Chargement de la météo pour ${cityName}...`;
+// 1. Mode sombre mémorisé
+const themeToggle = document.getElementById("themeToggle");
 
-  try {
-    await loadWeather(cityName);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Une erreur inconnue est survenue.";
-    weatherStatus.textContent = `Impossible de consulter la météo. ${message}`;
-  } finally {
-    weatherButton.disabled = false;
-    weatherCitySelect.disabled = false;
-  }
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+  themeToggle.textContent = "☀️ Mode clair";
+}
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+  themeToggle.textContent = isDark ? "☀️ Mode clair" : "🌙 Mode sombre";
 });
 
-renderCities();
+// 2. Bouton "retour en haut" : visible après 300 px de défilement
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  backToTop.hidden = window.scrollY < 300;
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// 3. Appuyer sur "/" place le curseur dans la barre de recherche
+document.addEventListener("keydown", (e) => {
+  const searchInput = document.getElementById("searchInput");
+  if (e.key === "/" && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});

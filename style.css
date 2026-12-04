@@ -2,11 +2,11 @@
 
 :root {
   --green: #087a4b;
-  --green-dark: #0ea472;
+  --green-dark: #064b34;
   --yellow: #f4c542;
-  --red: #c42f2f;
+  --red: #c83b3b;
   --ink: #17251f;
-  --muted: #1b2b22;
+  --muted: #718078;
   --paper: #f6f8f5;
 }
 * { box-sizing: border-box; }
@@ -15,12 +15,12 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM 
 .hero {
   min-height: 440px; position: relative; overflow: hidden; color: white;
   background: linear-gradient(120deg, rgba(4,48,34,.97), rgba(7,119,72,.88)),
-              radial-gradient(circle at 80% 20%, #100d05, transparent 35%);
+              radial-gradient(circle at 80% 20%, #f4c542, transparent 35%);
   padding: 24px max(6vw, 24px) 76px;
 }
 .topbar { display:flex; justify-content:space-between; align-items:center; max-width:1180px; margin:auto; }
 .brand { color:white; text-decoration:none; font-weight:700; letter-spacing:2px; }
-.topbar-note { color:rgba(0, 0, 0, 0.72); font-size:.9rem; }
+.topbar-note { color:rgba(255,255,255,.72); font-size:.9rem; }
 .hero-content { max-width:1180px; margin:78px auto 0; position:relative; z-index:2; }
 .eyebrow { text-transform:uppercase; letter-spacing:3px; font-size:.72rem; font-weight:700; color:var(--yellow); }
 h1 { font-family:'Playfair Display',serif; font-size:clamp(3rem,7vw,5.7rem); line-height:1.04; max-width:760px; margin:15px 0; }
@@ -61,6 +61,9 @@ h2 em { color:var(--green); }
 .city-number { color:#a9b5ad; font-size:.76rem; font-weight:700; }
 .region-tag { display:inline-block; margin-top:13px; padding:6px 10px; border-radius:30px; color:var(--green-dark); background:#eaf5ed; font-size:.75rem; font-weight:600; position:relative; z-index:1; }
 .empty-state { padding:45px 10px; text-align:center; color:var(--muted); }
+.class-wall { margin-top:64px; padding:28px; border-radius:16px; background:white; }
+.class-wall h2 { margin:0 0 18px; }
+.class-wall ul { margin:0; padding-left:22px; line-height:1.8; }
 footer { padding:27px 24px; text-align:center; background:#082f23; color:white; }
 footer p { margin:0 0 7px; font-weight:700; }
 footer span { color:rgba(255,255,255,.62); font-size:.8rem; }
@@ -80,6 +83,7 @@ footer span { color:rgba(255,255,255,.62); font-size:.8rem; }
   .toolbar { flex-direction:column; }
   .filter-wrap select { width:100%; padding:14px 0; }
   .city-grid { grid-template-columns:1fr; }
+  .class-wall { padding:22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }

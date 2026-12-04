@@ -6,7 +6,7 @@ Objectif : récupérer le projet du prof sur ton ordinateur, puis l'envoyer dans
 > Le projet du prof : `https://github.com/AYMERIC96/mur-de-la-classe`
 
 ---
-
+-----------------
 ## Avant de commencer
 
 Il te faut :
@@ -92,14 +92,14 @@ git remote -v
 Tu vois maintenant `upstream` vers `AYMERIC96`.
 
 ---
-
+--------------------
 ## Étape 5 : Ajouter TON dépôt comme `origin`
 
 ```bash
 git remote add origin https://github.com/PSEUDO/mur-de-la-classe.git
 git remote -v
 ```
-
+----------------------
 *Explication :* tu as maintenant deux adresses :
 
 | Nom | Pointe vers | Rôle |
@@ -195,19 +195,3 @@ git push origin main
 ## Bon à savoir
 
 Ce dépôt est une **copie indépendante**, pas un fork. Tu peux y travailler librement, mais tu ne pourras pas ouvrir de Pull Request vers le dépôt du prof depuis cette copie. Pour proposer une modification au prof, il faudra passer par un **Fork** (étape suivante du cours).
-
-**Titre :** Ajout du fichier CSS et modification du script JavaScript
-
-**Description :**
-
-Bonjour, mon nom est VICTOR MAMBO 
-
-Dans cette contribution, j'ai effectué les modifications suivantes :
-
-- Ajout d'un fichier `style.css`.
-- Modification du fichier `script.js`.
-- Modification du fichier `index.html`.
-
-Ces modifications ont pour objectif de compléter et d'améliorer le projet existant.
-
-Merci pour votre attention.

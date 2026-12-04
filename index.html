@@ -1,103 +1,82 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <li>Biloa: hello guys</li>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Découvrez les villes et consultez la météo au Cameroun.">
-  <title>Villes et météo du Cameroun</title>
+  <meta name="description" content="Discover a selection of cities in Cameroon.">
+  <title>Let's present some Cities of Cameroon</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
+  <button id="themeToggle" class="theme-btn" type="button">🌙 Mode sombre</button>
+<button id="backToTop" class="top-btn" type="button" hidden>↑ Haut</button>
+
   <header class="hero">
     <nav class="topbar">
-      <a class="brand" href="#">World ! LE MONDE</a>
-      <span class="topbar-note">Découvrir le monde et ses villes.</span>
+      <a class="brand" href="#">🇨🇲 CAMEROON</a>
+      <span class="topbar-note">Discover the country</span>
     </nav>
+    <<li>Yves : j'ai eu a modifier le CSS, ajouter des villes avec les regions associees et aussi modifier un peu le fichier HTML</li>
     <div class="hero-content">
-      <p class="eyebrow">Terre d'Afrique centrale</p>
-      <h1>Les villes du <span>Cameroun</span></h1>
-      <p class="intro">Explorez les villes du pays et consultez leurs conditions météo actuelles.</p>
-      <a class="discover" href="#weather">Consulter la météo <span>↓</span></a>
+      <p class="eyebrow">Heart of Central Africa</p>
+      <h1>Let's present some cities of <span>Cameroon</span></h1>
+      <p class="intro">Explore the cities and towns that showcase the richness of Cameroon’s ten regions.</p>
+      <a class="discover" href="#explorer">Explore the cities <span>↓</span></a>
     </div>
     <div class="hero-orb orb-one"></div>
     <div class="hero-orb orb-two"></div>
   </header>
 
-  <main class="container">
+  <main id="explorer" class="container">
     <section class="section-heading">
       <div>
-        <p class="eyebrow dark">Explorez par ville</p>
-        <h2>Un monde, des villes, <em>mille découvertes.</em></h2>
+        <p class="eyebrow dark">Explore by region</p>
+        <h2>One country, many cities, <em>a thousand discoveries.</em></h2>
       </div>
-      <p class="section-copy">Recherchez une ville ou filtrez la liste selon son pays.</p>
+      <p class="section-copy">Search for a city or filter the list by region.</p>
+    </section>
+    <li>Jordan : Je suis étudiant au niveau 4  à l'ENSPD et je vous présente le 237</li>
+
+    <section class="toolbar" aria-label="Search and filters">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search for a city..." autocomplete="off">
+      </label>
+      <label class="filter-wrap">
+        <span class="sr-only">Filter by region</span>
+        <select id="regionFilter">
+          <option value="All">All regions</option>
+        </select>
+      </label>
     </section>
 
-    <section id="weather" class="weather-panel" aria-labelledby="weatherTitle">
-      <div class="weather-heading">
-        <p class="eyebrow dark">Conditions actuelles</p>
-        <h2 id="weatherTitle">La météo <em>des villes</em></h2>
-        <p class="section-copy">Choisissez une ville camerounaise pour consulter sa météo.</p>
-      </div>
-      <form id="weatherForm" class="weather-form">
-        <label for="weatherCity">Ville</label>
-        <div class="weather-controls">
-          <select id="weatherCity" required>
-            <option value="">Choisir une ville</option>
-          </select>
-          <button class="weather-button" type="submit">Consulter la météo</button>
-        </div>
-      </form>
-      <p id="weatherStatus" class="weather-status" role="status" aria-live="polite">Sélectionnez une ville pour commencer.</p>
-      <article id="weatherResult" class="weather-result" aria-live="polite" hidden>
-        <div class="weather-result-heading">
-          <span id="weatherIcon" class="weather-icon" aria-hidden="true"></span>
-          <div>
-            <h3 id="weatherCityName"></h3>
-            <p id="weatherDescription"></p>
-          </div>
-          <p id="weatherTemperature" class="weather-temperature"></p>
-        </div>
-        <p id="weatherRange" class="weather-range"></p>
-        <dl class="weather-stats">
-          <div><dt>Ressenti</dt><dd id="weatherFeelsLike"></dd></div>
-          <div><dt>Humidité</dt><dd id="weatherHumidity"></dd></div>
-          <div><dt>Précipitations</dt><dd id="weatherPrecipitation"></dd></div>
-          <div><dt>Vent</dt><dd id="weatherWind"></dd></div>
-        </dl>
-      </article>
-    </section>
-
-    <section id="explorer" aria-label="Explorer les villes du Cameroun">
-      <section class="toolbar" aria-label="Recherche et filtres">
-        <label class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="Rechercher une ville..." autocomplete="off">
-        </label>
-        <label class="filter-wrap">
-          <span class="sr-only">Filtrer par région</span>
-          <select id="regionFilter">
-            <option value="Toutes">Toutes les régions</option>
-          </select>
-        </label>
-      </section>
+    <div class="results-line">
+      <p id="resultCount" aria-live="polite">Chargement des villes et citer...</p>
+      <button id="resetButton" class="reset-button" type="button">Réinitialiser</button>
+    </div>
 
     <section id="cityGrid" class="city-grid" aria-label="Liste des villes du Cameroun"></section>
     <p id="emptyState" class="empty-state" hidden>Aucune ville ne correspond à votre recherche.</p>
 
-    <section aria-labelledby="mur-de-la-classe">
-      <h2 id="mur-de-la-classe">Mur de la classe</h2>
+    <section class="class-wall" aria-labelledby="class-wall-title">
+      <h2 id="class-wall-title">Mur de la classe</h2>
       <ul>
-        <!-- Ajoutez votre présentation ci-dessous -->
         <li>Darielle : je suis Talla Darielle et j'aime la tech</li>
+        <li>BEL EDAMBO MAC ARTHUR : étudiant en Niveau 4 à l'ENSPD (23G00040), passionné d'informatique et heureux de découvrir les villes du Cameroun.</li>
       </ul>
     </section>
   </main>
-
+  
   <footer>
-    <p>🇨🇲 Fait avec ardeur et passion pour le Cameroun.</p> <!-- Toutou Caleb-->
+    <p>🇨🇲 Fait avec passion pour le Cameroun.</p>
     <span>Une sélection de villes et localités — liste non exhaustive.</span>
+    <span>hello word</span>
   </footer>
   <li>Caleb:Équipe Kurain</li>
+ 
 </body>
 </html>
+com
